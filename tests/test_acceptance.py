@@ -1,6 +1,9 @@
+from pathlib import Path
 import pytest
 import database
 from streamlit.testing.v1 import AppTest
+
+APP_PATH = Path(__file__).resolve().parents[1] / "app.py"
 
 
 @pytest.fixture
@@ -11,7 +14,7 @@ def test_db(tmp_path, monkeypatch):
 
 
 def test_student_can_create_and_view_task(test_db):
-    app = AppTest.from_file("app.py").run()
+    app = AppTest.from_file(str(APP_PATH)).run()
 
     app.text_input[0].set_value("Submit Assignment")
     app.date_input[0].set_value(
@@ -28,7 +31,7 @@ def test_student_can_create_and_view_task(test_db):
 
 
 def test_student_can_complete_task(test_db):
-    app = AppTest.from_file("app.py").run()
+    app = AppTest.from_file(str(APP_PATH)).run()
 
     app.text_input[0].set_value("Study for Exam")
     app.button[0].click().run()
@@ -44,7 +47,7 @@ def test_student_can_complete_task(test_db):
 
 
 def test_student_can_remove_task(test_db):
-    app = AppTest.from_file("app.py").run()
+    app = AppTest.from_file(str(APP_PATH)).run()
 
     app.text_input[0].set_value("Read Chapter")
     app.button[0].click().run()
