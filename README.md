@@ -6,11 +6,11 @@
 
 ## Project Description
 
-Student Task Manager is a simple Python application that helps students organize academic tasks. Users can add tasks with due dates, view tasks, mark tasks as completed, and delete tasks.
+Student Task Manager is a simple Python application that helps students organize academic tasks. Users can add tasks with due dates, view tasks, mark tasks as completed, and delete tasks. The application also validates task names and prevents empty inputs.
 
 ## Technologies Used
 
-Python, Streamlit, SQLite, pytest, and pytest-cov.
+Python, Streamlit, SQLite, pytest, pytest-cov, GitHub, and GitHub Actions.
 
 ## Installation
 
@@ -22,18 +22,55 @@ Install the required dependencies:
 
 `python -m streamlit run app.py`
 
+Open http://localhost:8501 in your browser.
+
 ## Run Automated Tests
 
 `python -m pytest tests/ -v`
 
+## Testing Techniques
+
+- Unit testing
+- Integration testing
+- Boundary-value analysis
+- Equivalence partitioning
+- Negative testing
+- System testing
+- Acceptance testing
+- Control-flow testing
+
 ## Generate Coverage Report
 
-`python -m pytest tests/ --cov=task_manager --cov=database --cov-report=term-missing -v`
+`python -m pytest tests/ -v --cov=task_manager --cov=database --cov=app --cov-branch --cov-report=term-missing --cov-report=html --cov-fail-under=85`
 
-## Current Testing Results
+The HTML coverage report is available at `htmlcov/index.html`.
 
-Six automated tests passed successfully, with 100% statement coverage across `database.py` and `task_manager.py` in the latest local test run.
+## Final Testing Results
+
+| Metric | Result |
+|---|---|
+| Total tests | 22 |
+| Passed tests | 22 |
+| Failed tests | 0 |
+| Statement coverage | 100% |
+| Branch coverage | 100% |
+| Coverage target | 85% |
+| Total statements | 63 |
+| Total branches | 14 |
+
+The latest local test run achieved 100% statement and branch coverage across app.py, database.py, and task_manager.py, exceeding the original coverage target.
+
+## Continuous Integration
+
+GitHub Actions is configured to run automated tests on pushes and pull requests, enforce a minimum coverage threshold of 85%, and upload the HTML coverage report.
+
+## Project Documentation
+
+- [Control-Flow Testing](docs/control_flow.md)
+- [Defect Log](docs/defect_log.md)
 
 ## Project Status
 
-The basic application and initial unit and integration tests are complete. Additional testing, continuous integration, and final documentation are planned for later project milestones.
+Application development, planned automated testing, coverage measurement, and testing documentation are complete. All 22 automated tests passed locally. The updated GitHub Actions workflow is awaiting remote verification.
+
+Full code coverage does not guarantee that the application is free from defects.

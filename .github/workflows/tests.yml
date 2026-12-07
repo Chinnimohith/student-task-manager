@@ -1,4 +1,3 @@
-
 name: Student Task Manager Tests
 
 on:
@@ -26,7 +25,7 @@ jobs:
 
       - name: Run tests and coverage
         run: |
-          python -m pytest tests/ -v --cov=task_manager --cov=database --cov-report=term-missing --cov-report=html
+          python -m pytest tests/ -v --cov=task_manager --cov=database --cov=app --cov-branch --cov-report=term-missing --cov-report=html --cov-fail-under=85
 
       - name: Upload coverage report
         if: always()
